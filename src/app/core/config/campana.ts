@@ -1,5 +1,5 @@
 /**
- * Atribución de campaña (utm_* y fbclid): se guarda en el navegador cuando el visitante llega con ellos en la
+ * Atribución de campaña (utm_*, fbclid y los identificadores de clic de Google Ads: gclid, gbraid, wbraid): se guarda en el navegador cuando el visitante llega con ellos en la
  * dirección, para que los formularios sepan de qué campaña vino aunque ya haya navegado a otra página.
  *
  * - No se vuelven a pegar en la dirección: así no se comparten enlaces "marcados" ni se ensucian las URL.
@@ -9,7 +9,7 @@
  * Quien necesite el valor lo lee de localStorage con su mismo nombre (localStorage.getItem('utm_source')).
  */
 
-export const PARAMETROS_CAMPANA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
+export const PARAMETROS_CAMPANA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid', 'gbraid', 'wbraid'];
 export const VIGENCIA_CAMPANA_DIAS = 30;
 /** Momento (ms) en que se guardó la campaña vigente. */
 const CLAVE_FECHA = 'utm_guardado';

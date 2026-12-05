@@ -9,6 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Subscription, TimeoutError } from 'rxjs';
+import { registrarConversionLead } from '../../core/config/conversiones';
 import { CaptacionesService } from '../../core/captaciones/captaciones.service';
 import {
   AREA_MAXIMA,
@@ -495,9 +496,7 @@ export class FormularioCaptacionComponent implements OnInit, OnDestroy {
 
   /** Evento para Google Tag Manager, sin datos personales. */
   private registrar(datos: DatosCaptacion): void {
-    const capa = ((window as any).dataLayer = (window as any).dataLayer || []);
-    capa.push({
-      event: 'captacion_enviada',
+    registrarConversionLead('captacion_enviada', {
       tipo: datos.inmueble.tipo,
       negocio: datos.inmueble.negocio,
       fotos: this.fotos.length,

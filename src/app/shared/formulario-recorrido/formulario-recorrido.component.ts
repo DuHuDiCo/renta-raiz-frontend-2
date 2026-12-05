@@ -11,6 +11,7 @@ import {
 import { TitleCasePipe } from '@angular/common';
 import { finalize } from 'rxjs';
 import { WishlistServiceService } from '../../core/wishlist/wishlist-service.service';
+import { registrarConversionLead } from '../../core/config/conversiones';
 import { RecorridosService } from '../../core/recorridos/recorridos.service';
 import { resumenInmueble } from '../../core/listados/listados';
 import { SEO_DOMINIO } from '../../core/seo/seo.service';
@@ -481,7 +482,6 @@ export class FormularioRecorridoComponent implements OnInit {
 
   /** Evento para Google Tag Manager. */
   private registrar(): void {
-    const capa = ((window as any).dataLayer = (window as any).dataLayer || []);
-    capa.push({ event: 'recorrido_solicitado', inmuebles: this.inmuebles.length, rangos: this.confirmados.length });
+    registrarConversionLead('recorrido_solicitado', { inmuebles: this.inmuebles.length, rangos: this.confirmados.length });
   }
 }

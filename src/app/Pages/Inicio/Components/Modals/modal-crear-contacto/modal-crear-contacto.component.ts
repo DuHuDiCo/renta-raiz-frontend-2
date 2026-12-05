@@ -5,6 +5,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { registrarConversionLead } from '../../../../../core/config/conversiones';
 import { InmueblesService } from '../../../../../core/Inmuebles/inmuebles.service';
 import { ResumenInmueble, resumenInmueble } from '../../../../../core/listados/listados';
 import { SEO_DOMINIO } from '../../../../../core/seo/seo.service';
@@ -197,6 +198,7 @@ export class ModalCrearContactoComponent {
     this.inmuebleService.createContactoInmueble(obj).subscribe({
       next: () => {
         this.estado = 'exito';
+        registrarConversionLead('contacto_enviado', { canal: this.accion, negocio: tipoNegocio });
         // Si el navegador bloqueó la pestaña, queda el botón "Abrir WhatsApp" en la vista de éxito.
         if (ventana) ventana.location.href = this.whatsappUrl;
       },
